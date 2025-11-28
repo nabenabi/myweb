@@ -22,16 +22,32 @@ function ScrollSection({ start, end }) {
           position: "sticky",
           top: "50%",
           transform: "translateY(-50%)",
-          fontSize: "4rem",
+          fontSize: "3rem",
           fontWeight: "bold",
           textAlign: "center",
-          lineHeight: "1.3",
-          
+          lineHeight: "1",
+          fontFamily: "nano-sans, sans-serif",
+          display: "flex",    
+          flexDirection: "column",
+          gap: "0.15rem",
+          alignItems: "center",
         }}
       >
-        <motion.div style={{ opacity: helloOpacity, scale: helloScale }}>Hello</motion.div>
-        <motion.div style={{ opacity: mynameOpacity }}>my name is</motion.div>
-        <motion.div style={{ opacity: leeOpacity, scale: leeScale }}>LEE</motion.div>
+        <div style={{ height: "10rem", display: "flex", alignItems: "center", justifyContent: "center" }}>
+          <motion.div style={{ opacity: helloOpacity, scale: helloScale, margin: 0, padding: 0, transformOrigin: "center" }}>
+            Hello
+          </motion.div>
+        </div>
+        <div style={{ height: "0.5rem", display: "flex", alignItems: "center", justifyContent: "center" }}>
+          <motion.div style={{ opacity: mynameOpacity, margin: 0, padding: 0 }}>
+            my name is
+          </motion.div>
+        </div>
+        <div style={{ height: "5rem", display: "flex", alignItems: "center", justifyContent: "center" }}>
+          <motion.div style={{ opacity: leeOpacity, scale: leeScale, margin: 0, padding: 0, transformOrigin: "center" }}>
+            LEE
+          </motion.div>
+        </div>
       </motion.div>
     </div>
   );
@@ -55,16 +71,22 @@ function Scrolls() {
         }}
       >
         {inView && (
-          <>
+          <> 
+          <div style={{ height: "10rem", display: "flex", alignItems: "center", justifyContent: "center" }}>
             <motion.div initial={{ opacity: 0, scale: 1 }} animate={{ opacity: 1, scale: 3 }}>
               I'm
             </motion.div>
-            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+          </div>
+          <div style={{ height: "4.5rem", display: "flex", alignItems: "center", justifyContent: "center" }}>
+            <motion.div initial={{ opacity: 0, scale: 0 }} animate={{ opacity: 1,  scale: 0.8 }}>
               From
             </motion.div>
+          </div>
+          <div style={{ height: "4rem", display: "flex", alignItems: "center", justifyContent: "center" }}>
             <motion.div initial={{ opacity: 0, scale: 0 }} animate={{ opacity: 1, scale: 1.5 }}>
               South Korea
             </motion.div>
+          </div>
           </>
         )}
       </motion.div>
