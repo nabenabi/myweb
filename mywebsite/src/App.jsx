@@ -84,7 +84,7 @@ function Scrolls() {
           </div>
           <div style={{ height: "4rem", display: "flex", alignItems: "center", justifyContent: "center" }}>
             <motion.div initial={{ opacity: 0, scale: 0 }} animate={{ opacity: 1, scale: 1.5 }}>
-              South Korea
+              Korea
             </motion.div>
           </div>
           </>
