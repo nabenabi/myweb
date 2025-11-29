@@ -73,17 +73,17 @@ function Scrolls() {
         {inView && (
           <> 
           <div style={{ height: "10rem", display: "flex", alignItems: "center", justifyContent: "center" }}>
-            <motion.div initial={{ opacity: 0, scale: 1 }} animate={{ opacity: 1, scale: 3 }}>
+            <motion.div initial={{ opacity: 0, scale: 1 }} animate={{ opacity: 2, scale: 3 }}>
               I'm
             </motion.div>
           </div>
-          <div style={{ height: "4.5rem", display: "flex", alignItems: "center", justifyContent: "center" }}>
+          <div style={{ height: "2.5rem", display: "flex", alignItems: "center", justifyContent: "center" }}>
             <motion.div initial={{ opacity: 0, scale: 0 }} animate={{ opacity: 1,  scale: 0.8 }}>
               From
             </motion.div>
           </div>
           <div style={{ height: "4rem", display: "flex", alignItems: "center", justifyContent: "center" }}>
-            <motion.div initial={{ opacity: 0, scale: 0 }} animate={{ opacity: 1, scale: 1.5 }}>
+            <motion.div initial={{ opacity: 0, scale: 0 }} animate={{ opacity: 2, scale: 1.5 }}>
               Korea
             </motion.div>
           </div>
@@ -97,10 +97,10 @@ export default function App() {
   return (
     <div style={{ height: "300vh" }}>
       {/* 첫 번째 섹션 */}
-      <ScrollSection start={0} end={0.5} />
+      <ScrollSection start={0} end={0.4} />
 
       {/* 두 번째 섹션 */}
-      <Scrolls start={0.6} end={1} />
+      <Scrolls start={0.5} end={1} />
     </div>
   );
 }
