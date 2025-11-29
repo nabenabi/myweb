@@ -9,8 +9,16 @@ export default function Page() {
     ref.current?.scrollIntoView({ behavior: "smooth" });
   };
 
+  const getBoxStyle = ({
+    height: "100px",
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center",
+    fontSize: "2vw",
+    marginleft: "5vm",
+  });
   return (
-    <div>
+    <div style={{fontFamily: "nano-sans, sans-serif"}}>
       <nav style={{ display: "flex", gap: "20px" }}>
         <motion.button
           whileHover={{ scale: 1.1 }}
@@ -64,69 +72,29 @@ export default function Page() {
             fontSize: "3rem",
           }}
         >
-          <div
-            style={{
-              backgroundColor: "#bfdbfe",
-              height: "100px",
-              display: "flex",
-              justifyContent: "center",
-              alignItems: "center",
-            }}
-          >
+          <div style={getBoxStyle}>
+            <img src="./logo.svg" alt="Logo" style={{ width: "30px", height: "30px", objectFit: "contain" }} />
+            <div>
+              <div style={{fontWeight: "bold"}}>Name</div>
+              <div style={{fontSize: "0.5em"}}>GILHO LEE</div>
+            </div>
+          </div>
+          <div style={getBoxStyle}>
             1
           </div>
-          <div
-            style={{
-              backgroundColor: "#93c5fd",
-              height: "100px",
-              display: "flex",
-              justifyContent: "center",
-              alignItems: "center",
-            }}
-          >
-            2
+          <div style={getBoxStyle}>
+            1
           </div>
-          <div
-            style={{
-              backgroundColor: "#60a5fa",
-              height: "100px",
-              display: "flex",
-              justifyContent: "center",
-              alignItems: "center",
-            }}
-          >
-            3
+          <div style={getBoxStyle}>
+            1
           </div>
-          <div
-            style={{
-              height: "100px",
-              display: "flex",
-              justifyContent: "center",
-              alignItems: "center",
-            }}
-          >
-            4
+          <div style={getBoxStyle}>
+            1
           </div>
-          <div
-            style={{
-              height: "100px",
-              display: "flex",
-              justifyContent: "center",
-              alignItems: "center",
-            }}
-          >
-            5
+          <div style={getBoxStyle}>
+            1
           </div>
-          <div
-            style={{
-              height: "100px",
-              display: "flex",
-              justifyContent: "center",
-              alignItems: "center",
-            }}
-          >
-            6
-          </div>
+          
         </div>
       </div>
     </div>
