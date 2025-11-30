@@ -69,7 +69,7 @@ export default function Page() {
             <p style={{textAlign: "center", fontSize: "clamp(10px, 2vw, 20px)"}}>
               Hello<br/>I'm Nabe - a creator<br/>who brings ideas to life in my own way.
             </p>
-            <div style={{justifyContent: "center", display: "flex", marginTop: "20px"}}>
+            <div style={{justifyContent: "center", display: "flex", marginTop: "20px",padding: "16px",}}>
             <motion.button
                 whileHover={{ scale: 1.1 }}
                 whileTap={{ scale: 0.9 }}
@@ -89,6 +89,7 @@ export default function Page() {
               display: "grid",
               gridTemplateColumns: isMobile ? "1fr" : "repeat(2, 1fr)", 
               gap: "16px",
+              paddingTop: "16px",
               padding: "16px",
               textAlign: "center",
               fontSize: "clamp(24px, 5vw, 48px)",
@@ -119,7 +120,7 @@ export default function Page() {
               <img src='./icon/pen.svg' alt="Logo" style={iconStyle} />
               <div style={{display: "flex",flexDirection: "column",justifyContent: "center",alignItems: "center",textAlign: "center",width: "50%",}}>
                 <div style={{fontWeight: "bold",fontSize: "clamp(15px, 5vw, 30px)"}}>Education</div>
-                <div style={{fontSize: "clamp(12px, 5vw, 16px)"}}>Kyushu Sangyo Univ. student</div>
+                <div style={{fontSize: "clamp(8px, 5vw, 12px)"}}>Kyushu Sangyo Univ. student</div>
               </div>
             </div>
           </div>
