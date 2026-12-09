@@ -1,106 +1,87 @@
 import { useRef } from "react";
-import { motion, useScroll,useInView, useTransform } from "framer-motion";
+import { motion as Motion, useScroll, useInView, useTransform } from "framer-motion";
 
 function ScrollSection({ start, end }) {
   const { scrollYProgress } = useScroll();
 
-  // Hello
-  const helloScale = useTransform(scrollYProgress, [start, start + 0.2], [1, 3]);
-  const helloOpacity = useTransform(scrollYProgress, [start, start + 0.2], [1, 1]);
-
-  // my name is
+  const helloScale = useTransform(scrollYProgress, [start, start + 0.2], [1, 2.2]);
+  const helloOpacity = useTransform(scrollYProgress, [start, start + 0.2], [1, 0.85]);
   const mynameOpacity = useTransform(scrollYProgress, [start + 0.15, start + 0.35], [0, 1]);
-
-  // LEE
   const leeOpacity = useTransform(scrollYProgress, [start + 0.35, end], [0, 1]);
-  const leeScale = useTransform(scrollYProgress, [start + 0.35, end], [0, 1.5]);
+  const leeScale = useTransform(scrollYProgress, [start + 0.35, end], [0.8, 1.25]);
 
   return (
-    <div style={{ height: "150vh" }}>
-      <motion.div
+    <div style={{ height: "140vh" }}>
+      <Motion.div
         style={{
           position: "sticky",
           top: "50%",
           transform: "translateY(-50%)",
-          fontSize: "3rem",
-          fontWeight: "bold",
+          fontSize: "clamp(2rem, 5vw, 3.5rem)",
+          fontWeight: 700,
+          letterSpacing: "-0.03em",
           textAlign: "center",
-          lineHeight: "1",
-          fontFamily: "nano-sans, sans-serif",
-          display: "flex",    
+          lineHeight: 1.2,
+          display: "flex",
           flexDirection: "column",
-          gap: "0.15rem",
+          gap: "0.75rem",
           alignItems: "center",
         }}
       >
-        <div style={{ height: "10rem", display: "flex", alignItems: "center", justifyContent: "center" }}>
-          <motion.div style={{ opacity: helloOpacity, scale: helloScale, margin: 0, padding: 0, transformOrigin: "center" }}>
-            Hello
-          </motion.div>
-        </div>
-        <div style={{ height: "0.5rem", display: "flex", alignItems: "center", justifyContent: "center" }}>
-          <motion.div style={{ opacity: mynameOpacity, margin: 0, padding: 0 }}>
-            my name is
-          </motion.div>
-        </div>
-        <div style={{ height: "5rem", display: "flex", alignItems: "center", justifyContent: "center" }}>
-          <motion.div style={{ opacity: leeOpacity, scale: leeScale, margin: 0, padding: 0, transformOrigin: "center" }}>
-            LEE
-          </motion.div>
-        </div>
-      </motion.div>
+        <Motion.div style={{ opacity: helloOpacity, scale: helloScale, transformOrigin: "center" }}>
+          Hello
+        </Motion.div>
+        <Motion.div style={{ opacity: mynameOpacity, fontSize: "0.5em", color: "var(--text-secondary)", fontWeight: 500 }}>
+          my name is
+        </Motion.div>
+        <Motion.div style={{ opacity: leeOpacity, scale: leeScale, transformOrigin: "center" }}>
+          LEE
+        </Motion.div>
+      </Motion.div>
     </div>
   );
 }
 
 function Scrolls() {
   const ref = useRef(null);
-  const inView = useInView(ref, { margin: "-50% 0px" }); // 화면 중앙 진입 시 true
+  const inView = useInView(ref, { margin: "-40% 0px" });
 
   return (
-    <div ref={ref} style={{ height: "150vh" }}>
-      <motion.div
+    <div ref={ref} style={{ height: "120vh" }}>
+      <div
         style={{
           position: "sticky",
           top: "50%",
           transform: "translateY(-50%)",
-          fontSize: "4rem",
-          fontWeight: "bold",
+          fontSize: "clamp(2rem, 5vw, 3.5rem)",
+          fontWeight: 700,
+          letterSpacing: "-0.03em",
           textAlign: "center",
-          lineHeight: "1.3",
+          lineHeight: 1.35,
         }}
       >
         {inView && (
-          <> 
-          <div style={{ height: "10rem", display: "flex", alignItems: "center", justifyContent: "center" }}>
-            <motion.div initial={{ opacity: 0, scale: 1 }} animate={{ opacity: 2, scale: 3 }}>
-              I'm
-            </motion.div>
-          </div>
-          <div style={{ height: "2.5rem", display: "flex", alignItems: "center", justifyContent: "center" }}>
-            <motion.div initial={{ opacity: 0, scale: 0 }} animate={{ opacity: 1,  scale: 0.8 }}>
-              From
-            </motion.div>
-          </div>
-          <div style={{ height: "4rem", display: "flex", alignItems: "center", justifyContent: "center" }}>
-            <motion.div initial={{ opacity: 0, scale: 0 }} animate={{ opacity: 2, scale: 1.5 }}>
-              Korea
-            </motion.div>
-          </div>
-          </>
+          <Motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, ease: "easeOut" }}
+          >
+            <div>I&apos;m from Korea</div>
+            <div style={{ fontSize: "0.45em", color: "var(--text-secondary)", fontWeight: 500, marginTop: "0.5rem" }}>
+              Currently studying &amp; building in Japan
+            </div>
+          </Motion.div>
         )}
-      </motion.div>
+      </div>
     </div>
   );
 }
+
 export default function App() {
   return (
-    <div style={{ height: "300vh" }}>
-      {/* 첫 번째 섹션 */}
-      <ScrollSection start={0} end={0.4} />
-
-      {/* 두 번째 섹션 */}
-      <Scrolls start={0.5} end={1} />
+    <div className="container" style={{ paddingBottom: "80px" }}>
+      <ScrollSection start={0} end={0.45} />
+      <Scrolls />
     </div>
   );
 }
