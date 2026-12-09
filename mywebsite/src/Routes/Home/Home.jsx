@@ -81,7 +81,7 @@ const PROJECTS = [
     name: "KISA-ALERT-DISCORD",
     description: "Discord alert integration tool for tracking KISA security advisories.",
     tag: "Security · Automation",
-    href: "https://github.com/nabenabi",
+    href: "https://github.com/nabenabi/KISA-ALERT-DISCORD",
   },
   {
     name: "nabenabi.com",
