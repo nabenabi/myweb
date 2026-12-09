@@ -13,7 +13,7 @@ export default function Footer() {
           >
             GitHub
           </a>
-          <a href="mailto:gilho1474@icloud.com">Email</a>
+          <a href="mailto:admin@nabenabi.com">Email</a>
           <a href="/#top">Top ↑</a>
         </div>
       </div>

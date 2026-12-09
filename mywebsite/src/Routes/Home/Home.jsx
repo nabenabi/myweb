@@ -27,8 +27,8 @@ const PROFILE_ITEMS = [
   {
     icon: "/icon/mail.svg",
     label: "Email",
-    value: "gilho1474@icloud.com",
-    href: "mailto:gilho1474@icloud.com",
+    value: "admin@nabenabi.com",
+    href: "mailto:admin@nabenabi.com",
   },
 ];
 
@@ -96,11 +96,11 @@ export default function Home() {
 
   const handleCopyEmail = async () => {
     try {
-      await navigator.clipboard.writeText("gilho1474@icloud.com");
+      await navigator.clipboard.writeText("admin@nabenabi.com");
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
-      window.location.href = "mailto:gilho1474@icloud.com";
+      window.location.href = "mailto:admin@nabenabi.com";
     }
   };
 
@@ -254,7 +254,7 @@ export default function Home() {
             Feel free to reach out for collaboration, security topics, or a quick hello.
           </p>
           <div className="contact-actions">
-            <a href="mailto:gilho1474@icloud.com" className="btn btn-primary">
+            <a href="mailto:admin@nabenabi.com" className="btn btn-primary">
               Send Email
             </a>
             <button
