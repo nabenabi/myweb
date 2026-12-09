@@ -1,7 +1,12 @@
-import { useRef } from "react";
+import { useRef, type ReactElement } from "react";
 import { motion as Motion, useScroll, useInView, useTransform } from "framer-motion";
 
-function ScrollSection({ start, end }) {
+interface ScrollSectionProps {
+  readonly start: number;
+  readonly end: number;
+}
+
+function ScrollSection({ start, end }: ScrollSectionProps): ReactElement {
   const { scrollYProgress } = useScroll();
 
   const helloScale = useTransform(scrollYProgress, [start, start + 0.2], [1, 2.2]);
@@ -31,7 +36,14 @@ function ScrollSection({ start, end }) {
         <Motion.div style={{ opacity: helloOpacity, scale: helloScale, transformOrigin: "center" }}>
           Hello
         </Motion.div>
-        <Motion.div style={{ opacity: mynameOpacity, fontSize: "0.5em", color: "var(--text-secondary)", fontWeight: 500 }}>
+        <Motion.div
+          style={{
+            opacity: mynameOpacity,
+            fontSize: "0.5em",
+            color: "var(--text-secondary)",
+            fontWeight: 500,
+          }}
+        >
           my name is
         </Motion.div>
         <Motion.div style={{ opacity: leeOpacity, scale: leeScale, transformOrigin: "center" }}>
@@ -42,8 +54,8 @@ function ScrollSection({ start, end }) {
   );
 }
 
-function Scrolls() {
-  const ref = useRef(null);
+function Scrolls(): ReactElement {
+  const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { margin: "-40% 0px" });
 
   return (
@@ -67,7 +79,14 @@ function Scrolls() {
             transition={{ duration: 0.45, ease: "easeOut" }}
           >
             <div>I&apos;m from Korea</div>
-            <div style={{ fontSize: "0.45em", color: "var(--text-secondary)", fontWeight: 500, marginTop: "0.5rem" }}>
+            <div
+              style={{
+                fontSize: "0.45em",
+                color: "var(--text-secondary)",
+                fontWeight: 500,
+                marginTop: "0.5rem",
+              }}
+            >
               Currently studying &amp; building in Japan
             </div>
           </Motion.div>
@@ -77,7 +96,7 @@ function Scrolls() {
   );
 }
 
-export default function App() {
+export default function App(): ReactElement {
   return (
     <div className="container" style={{ paddingBottom: "80px" }}>
       <ScrollSection start={0} end={0.45} />

@@ -1,14 +1,41 @@
-import { useState } from "react";
-import { motion as Motion } from "framer-motion";
+import { useState, type ReactElement } from "react";
+import { motion as Motion, type MotionProps } from "framer-motion";
 
-const fadeUp = {
+interface ProfileItem {
+  readonly icon: string;
+  readonly label: string;
+  readonly value: string;
+  readonly href?: string;
+}
+
+interface SkillGroup {
+  readonly label: string;
+  readonly items: readonly string[];
+}
+
+interface ExperienceItem {
+  readonly title: string;
+  readonly description: string;
+  readonly meta: string;
+}
+
+interface ProjectItem {
+  readonly name: string;
+  readonly description: string;
+  readonly tag: string;
+  readonly href: string;
+}
+
+const CONTACT_EMAIL = "admin@nabenabi.com";
+
+const fadeUp: MotionProps = {
   initial: { opacity: 0, y: 16 },
   whileInView: { opacity: 1, y: 0 },
   viewport: { once: true, amount: 0.2 },
   transition: { duration: 0.4, ease: "easeOut" },
 };
 
-const PROFILE_ITEMS = [
+const PROFILE_ITEMS: readonly ProfileItem[] = [
   {
     icon: "/icon/user.svg",
     label: "Name",
@@ -27,12 +54,12 @@ const PROFILE_ITEMS = [
   {
     icon: "/icon/mail.svg",
     label: "Email",
-    value: "admin@nabenabi.com",
-    href: "mailto:admin@nabenabi.com",
+    value: CONTACT_EMAIL,
+    href: `mailto:${CONTACT_EMAIL}`,
   },
 ];
 
-const SKILL_GROUPS = [
+const SKILL_GROUPS: readonly SkillGroup[] = [
   {
     label: "Languages",
     items: ["C", "C++", "Python", "TypeScript", "JavaScript", "SQL", "Swift", "Rust"],
@@ -43,7 +70,7 @@ const SKILL_GROUPS = [
   },
 ];
 
-const EXPERIENCES = [
+const EXPERIENCES: readonly ExperienceItem[] = [
   {
     title: "Kyushu Sangyo University",
     description: "Undergraduate Student · Japan",
@@ -76,7 +103,7 @@ const EXPERIENCES = [
   },
 ];
 
-const PROJECTS = [
+const PROJECTS: readonly ProjectItem[] = [
   {
     name: "KISA-ALERT-DISCORD",
     description: "Discord alert integration tool for tracking KISA security advisories.",
@@ -91,16 +118,16 @@ const PROJECTS = [
   },
 ];
 
-export default function Home() {
-  const [copied, setCopied] = useState(false);
+export default function Home(): ReactElement {
+  const [copied, setCopied] = useState<boolean>(false);
 
-  const handleCopyEmail = async () => {
+  const handleCopyEmail = async (): Promise<void> => {
     try {
-      await navigator.clipboard.writeText("admin@nabenabi.com");
+      await navigator.clipboard.writeText(CONTACT_EMAIL);
       setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      window.setTimeout(() => setCopied(false), 2000);
     } catch {
-      window.location.href = "mailto:admin@nabenabi.com";
+      window.location.href = `mailto:${CONTACT_EMAIL}`;
     }
   };
 
@@ -118,7 +145,8 @@ export default function Home() {
         </div>
 
         <h1 className="hero-title">
-          Gilho Lee <span style={{ color: "var(--text-muted)", fontWeight: 500 }}>/ Nabe</span>
+          Gilho Lee{" "}
+          <span style={{ color: "var(--text-muted)", fontWeight: 500 }}>/ Nabe</span>
         </h1>
 
         <p className="hero-subtitle">
@@ -254,7 +282,7 @@ export default function Home() {
             Feel free to reach out for collaboration, security topics, or a quick hello.
           </p>
           <div className="contact-actions">
-            <a href="mailto:admin@nabenabi.com" className="btn btn-primary">
+            <a href={`mailto:${CONTACT_EMAIL}`} className="btn btn-primary">
               Send Email
             </a>
             <button
