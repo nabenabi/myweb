@@ -1,131 +1,272 @@
-import { motion } from "framer-motion";
-import { i } from "framer-motion/client";
-import { useRef
-, useState, useEffect
- } from "react";
+import { useState } from "react";
+import { motion as Motion } from "framer-motion";
 
-export default function Page() {
-  const section1Ref = useRef(null);
-  const section2Ref = useRef(null);
-
-  const scrollTo = (ref) => {
-    ref.current?.scrollIntoView({ behavior: "smooth" });
-  };
-  const [isMobile, setIsMobile] = useState(window.innerWidth < 480);
-  useEffect(() => {
-    const handleResize = () => {
-      setIsMobile(window.innerWidth < 480);
-    };
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
-  const getBoxStyle = {
-    display: "flex",
-    flexDirection: isMobile ? "column" : "row", // 모바일이면 세로
-    justifyContent: "center",
-    alignItems: "center",
-    gap: isMobile ? "6px" : "10px",
-    padding: isMobile ? "10px 12px" : "10px 20px",
-    minHeight: "100px",
-    background: "#f5f5f5",
-    borderRadius: "8px",
-    textAlign: "center",
+const fadeUp = {
+  initial: { opacity: 0, y: 16 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, amount: 0.2 },
+  transition: { duration: 0.4, ease: "easeOut" },
 };
 
-  const iconStyle = {
-     width: "32px",
-    height: "32px",
-    objectFit: "contain",
-    marginBottom: isMobile ? "10px" : "0",
+const PROFILE_ITEMS = [
+  {
+    icon: "/icon/user.svg",
+    label: "Name",
+    value: "Gilho Lee (Nabe)",
+  },
+  {
+    icon: "/icon/location.svg",
+    label: "Location",
+    value: "Fukuoka, Japan",
+  },
+  {
+    icon: "/icon/pen.svg",
+    label: "Education",
+    value: "Kyushu Sangyo University",
+  },
+  {
+    icon: "/icon/mail.svg",
+    label: "Email",
+    value: "gilho1474@icloud.com",
+    href: "mailto:gilho1474@icloud.com",
+  },
+];
+
+const SKILL_GROUPS = [
+  {
+    label: "Languages",
+    items: ["C", "C++", "Python", "TypeScript", "JavaScript", "SQL", "Swift", "Rust"],
+  },
+  {
+    label: "Focus & Web",
+    items: ["Cybersecurity", "Artificial Intelligence", "React", "Vite"],
+  },
+];
+
+const EXPERIENCES = [
+  {
+    title: "Kyushu Sangyo University",
+    description: "Undergraduate Student · Japan",
+    meta: "2024.04 — Present",
+  },
+  {
+    title: "KIISC",
+    description: "Student Member · Korea Institute of Information Security & Cryptology",
+    meta: "Membership",
+  },
+  {
+    title: "KSU International Student Association",
+    description: "Executive Officer / President",
+    meta: "Leadership",
+  },
+  {
+    title: "KSU Electrical Engineering Research Club & Robotics Club",
+    description: "Active Member",
+    meta: "Activity",
+  },
+  {
+    title: "JPHACKS 2024",
+    description: "Sponsor Award",
+    meta: "2024",
+  },
+  {
+    title: "Jungwon High School",
+    description: "South Korea",
+    meta: "2020 — 2022",
+  },
+];
+
+const PROJECTS = [
+  {
+    name: "KISA-ALERT-DISCORD",
+    description: "Discord alert integration tool for tracking KISA security advisories.",
+    tag: "Security · Automation",
+    href: "https://github.com/nabenabi",
+  },
+  {
+    name: "nabenabi.com",
+    description: "Personal website, portfolio, and security research notes.",
+    tag: "Web · Portfolio",
+    href: "https://nabenabi.com",
+  },
+];
+
+export default function Home() {
+  const [copied, setCopied] = useState(false);
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText("gilho1474@icloud.com");
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      window.location.href = "mailto:gilho1474@icloud.com";
+    }
   };
+
   return (
-    <div style={{fontFamily: "nano-sans, sans-serif"}}>
-      <nav style={{ display: "flex", gap: "20px" }}>
-        <motion.button
-          whileHover={{ scale: 1.1 }}
-          whileTap={{ scale: 0.9 }}
-          onClick={() => scrollTo(section1Ref)}
-        >
-          Top
-        </motion.button>
-
-        <motion.button
-          whileHover={{ scale: 1.1 }}
-          whileTap={{ scale: 0.9 }}
-          onClick={() => scrollTo(section2Ref)}
-        >
-          About me
-        </motion.button>
-      </nav>
-
-      <div ref={section1Ref} style={{ minHeight: "20svh", marginTop: "10vm" }}>
-        <div className="container">
-          <motion.div
-            initial={{ opacity: 0, y: 50 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-          >
-            <h2 style={{textAlign: "center", fontSize: "clamp(24px, 5vw, 48px)"}}>- Nabe -<br/>Developer Portfolio</h2>
-            <p style={{textAlign: "center", fontSize: "clamp(10px, 2vw, 20px)"}}>
-              Hello<br/>I'm Nabe - a creator<br/>who brings ideas to life in my own way.
-            </p>
-            <div style={{justifyContent: "center", display: "flex", marginTop: "20px",padding: "16px",}}>
-            <motion.button
-                whileHover={{ scale: 1.1 }}
-                whileTap={{ scale: 0.9 }}
-                onClick={() => scrollTo(section2Ref)} 
-              >
-                about more
-            </motion.button>
-            </div>
-          </motion.div>
+    <div id="top" className="container">
+      <Motion.section
+        className="hero"
+        initial={{ opacity: 0, y: 14 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.45, ease: "easeOut" }}
+      >
+        <div className="hero-badge">
+          <span className="hero-dot" aria-hidden="true" />
+          <span>Cybersecurity &amp; AI</span>
         </div>
-      </div>
-      <div ref={section2Ref} style={{ height: "800px", marginTop: "20px" }}>
-        <div>
-          <h1 style={{textAlign: "center", fontSize: "clamp(24px, 5vw, 48px)"}}>About me</h1>
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: isMobile ? "1fr" : "repeat(2, 1fr)", 
-              gap: "16px",
-              paddingTop: "16px",
-              padding: "16px",
-              textAlign: "center",
-              fontSize: "clamp(24px, 5vw, 48px)",
-            }}
+
+        <h1 className="hero-title">
+          Gilho Lee <span style={{ color: "var(--text-muted)", fontWeight: 500 }}>/ Nabe</span>
+        </h1>
+
+        <p className="hero-subtitle">
+          A creator and developer based in Japan. Focused on cybersecurity,
+          artificial intelligence, and turning ideas into simple, dependable software.
+        </p>
+
+        <div className="hero-actions">
+          <a href="#about" className="btn btn-primary">
+            About me
+          </a>
+          <a
+            href="https://github.com/nabenabi"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-secondary"
           >
-            <div style={getBoxStyle}>
-              <img src='./icon/user.svg' alt="Logo" style={iconStyle} />
-              <div style={{display: "flex",flexDirection: "column",justifyContent: "center",alignItems: "center",textAlign: "center",width: "50%",}}>
-                <div style={{fontWeight: "bold",fontSize: "clamp(15px, 5vw, 30px)"}}>Name</div>
-                <div style={{fontSize: "clamp(12px, 5vw, 16px)"}}>GILHO LEE</div>
+            GitHub ↗
+          </a>
+          <a href="#contact" className="btn btn-secondary">
+            Contact
+          </a>
+        </div>
+      </Motion.section>
+
+      <Motion.section id="about" className="section" {...fadeUp}>
+        <div className="section-header">
+          <h2 className="section-title">About</h2>
+        </div>
+
+        <div className="info-grid">
+          {PROFILE_ITEMS.map((item) => {
+            const content = (
+              <>
+                <span className="info-icon" aria-hidden="true">
+                  <img src={item.icon} alt="" />
+                </span>
+                <div>
+                  <div className="info-label">{item.label}</div>
+                  <div className="info-value">{item.value}</div>
+                </div>
+              </>
+            );
+
+            return item.href ? (
+              <a key={item.label} href={item.href} className="info-card">
+                {content}
+              </a>
+            ) : (
+              <div key={item.label} className="info-card">
+                {content}
+              </div>
+            );
+          })}
+        </div>
+      </Motion.section>
+
+      <Motion.section id="skills" className="section" {...fadeUp}>
+        <div className="section-header">
+          <h2 className="section-title">Skills</h2>
+        </div>
+
+        <div className="skills-groups">
+          {SKILL_GROUPS.map((group) => (
+            <div key={group.label} className="skill-group">
+              <div className="skill-group-label">{group.label}</div>
+              <div className="tag-list">
+                {group.items.map((skill) => (
+                  <span key={skill} className="tag">
+                    {skill}
+                  </span>
+                ))}
               </div>
             </div>
-            <div style={getBoxStyle}>
-              <img src='./icon/location.svg' alt="Logo" style={iconStyle} />
-              <div style={{display: "flex",flexDirection: "column",justifyContent: "center",alignItems: "center",textAlign: "center",width: "50%",}}>
-                <div style={{fontWeight: "bold",fontSize: "clamp(15px, 5vw, 30px)"}}>Location</div>
-                <div style={{fontSize: "clamp(12px, 5vw, 16px)"}}>Japan</div>
+          ))}
+        </div>
+      </Motion.section>
+
+      <Motion.section id="experience" className="section" {...fadeUp}>
+        <div className="section-header">
+          <h2 className="section-title">Experience &amp; Activities</h2>
+        </div>
+
+        <div className="list">
+          {EXPERIENCES.map((exp) => (
+            <div key={exp.title} className="list-item">
+              <div className="list-item-main">
+                <span className="list-item-title">{exp.title}</span>
+                <span className="list-item-desc">{exp.description}</span>
               </div>
+              <span className="list-item-meta">{exp.meta}</span>
             </div>
-            <div style={getBoxStyle}>
-              <img src='./icon/mail.svg' alt="Logo" style={iconStyle} />
-              <div style={{display: "flex",flexDirection: "column",justifyContent: "center",alignItems: "center",textAlign: "center",width: "50%",}}  >
-                <div style={{fontWeight: "bold",fontSize: "clamp(15px, 5vw, 30px)"}}>Mail</div>
-                <div style={{fontSize: "clamp(12px, 5vw, 16px)"}}>gilho1474@icloud.com</div>
+          ))}
+        </div>
+      </Motion.section>
+
+      <Motion.section id="work" className="section" {...fadeUp}>
+        <div className="section-header">
+          <h2 className="section-title">Selected Work</h2>
+        </div>
+
+        <div className="project-grid">
+          {PROJECTS.map((project) => (
+            <a
+              key={project.name}
+              href={project.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="project-card"
+            >
+              <div>
+                <div className="project-head">
+                  <span className="project-name">{project.name}</span>
+                  <span className="project-arrow" aria-hidden="true">
+                    ↗
+                  </span>
+                </div>
+                <p className="project-desc">{project.description}</p>
               </div>
-            </div>
-            <div style={getBoxStyle}>
-              <img src='./icon/pen.svg' alt="Logo" style={iconStyle} />
-              <div style={{display: "flex",flexDirection: "column",justifyContent: "center",alignItems: "center",textAlign: "center",width: "50%",}}>
-                <div style={{fontWeight: "bold",fontSize: "clamp(15px, 5vw, 30px)"}}>Education</div>
-                <div style={{fontSize: "clamp(8px, 5vw, 12px)"}}>Kyushu Sangyo Univ. student</div>
-              </div>
-            </div>
+              <span className="project-tag">{project.tag}</span>
+            </a>
+          ))}
+        </div>
+      </Motion.section>
+
+      <Motion.section id="contact" className="section" {...fadeUp}>
+        <div className="section-header">
+          <h2 className="section-title">Contact</h2>
+        </div>
+
+        <div className="contact-box">
+          <p className="contact-text">
+            Feel free to reach out for collaboration, security topics, or a quick hello.
+          </p>
+          <div className="contact-actions">
+            <a href="mailto:gilho1474@icloud.com" className="btn btn-primary">
+              Send Email
+            </a>
+            <button
+              type="button"
+              className="btn btn-secondary"
+              onClick={handleCopyEmail}
+            >
+              {copied ? "Copied!" : "Copy Email"}
+            </button>
           </div>
         </div>
-      </div>
+      </Motion.section>
     </div>
   );
 }
