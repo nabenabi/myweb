@@ -111,6 +111,20 @@ const PROJECTS: readonly ProjectItem[] = [
     href: "https://github.com/nabenabi/KISA-ALERT-DISCORD",
   },
   {
+    name: "GS-BASIC Web",
+    description:
+      "Browser-based retro 8-bit BASIC interpreter recreating the 1983 GoldStar FC-100 & SANYO PHC-25 with KR/JP dot fonts, graphics, and 3-channel PSG sound.",
+    tag: "Retro · BASIC · Web",
+    href: "https://gs-basic.nabenabi.com/",
+  },
+  {
+    name: "Classic Startup",
+    description:
+      "Interactive classic Macintosh startup simulator in the browser featuring floppy boot selection, Finder UI, virtual keyboard, and a multilingual CLI terminal.",
+    tag: "Retro UI · CLI · Web",
+    href: "https://cli.nabenabi.com/",
+  },
+  {
     name: "nabenabi.com",
     description: "Personal website, portfolio, and security research notes.",
     tag: "Web · Portfolio",
